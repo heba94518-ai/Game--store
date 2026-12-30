@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر الشحن PRO | شحن ألعاب فوري وآمن</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1526;
+      --surface-2: #152038;
+      --surface-3: #1d2b4a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: 0 18px 45px rgba(34, 211, 238, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid; place-items: center;
+      color: #04101c; font-weight: 900; font-size: 1.15rem;
+      box-shadow: var(--glow);
+    }
+    .brand h1 { font-size: 1.35rem; letter-spacing: -0.3px; }
+    .brand span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #05111e;
+      box-shadow: var(--glow);
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
+
+    .badge-count {
+      background: #05111e;
+      color: var(--cyan);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .hero {
+      padding: 36px 0 22px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-card, .trust-panel {
+      background: linear-gradient(160deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.8rem; color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h2 { font-size: clamp(1.55rem, 3.2vw, 2.25rem); line-height: 1.25; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 56ch; }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-top: 20px;
+    }
+    .kpi {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+    }
+    .kpi strong { display: block; font-size: 1.15rem; color: var(--emerald); }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+
+    .trust-panel h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--cyan); }
+    .pay-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.88rem;
+    }
+    .pay-row code { color: var(--amber); font-weight: 700; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 22px 0 14px; align-items: center;
+    }
+    input, select, textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    .search { flex: 1; min-width: 220px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .tab.active {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan); border-color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.55); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 0.76rem; font-weight: 700; color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12); padding: 4px 10px; border-radius: 999px;
+    }
+    .badge-hot {
+      font-size: 0.74rem; font-weight: 700; color: #1b1200;
+      background: var(--amber); padding: 3px 9px; border-radius: 999px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 1.32rem; font-weight: 800; color: var(--emerald); }
+    .old-price { font-size: 0.86rem; color: var(--muted); text-decoration: line-through; }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin: 28px 0 14px;
+    }
+    .section-head h2 { font-size: 1.25rem; color: var(--cyan); }
+
+    .orders { display: grid; gap: 10px; margin-bottom: 54px; }
+    .order {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .status {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15); color: var(--amber);
+    }
+    .status.done { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 15, 0.78);
+      display: none; z-index: 60; padding: 16px;
+    }
+    .drawer-backdrop.open { display: flex; justify-content: flex-start; }
+    .modal-backdrop.open { display: flex; align-items: center; justify-content: center; }
+
+    .drawer {
+      width: 100%; max-width: 410px; height: 100%;
+      background: var(--surface); border-left: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+    }
+    .cart-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-3); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+
+    .modal {
+      width: 100%; max-width: 470px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      display: grid; gap: 11px; max-height: 92vh; overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; z-index: 90;
+      background: var(--surface-3); color: var(--text); border: 1px solid var(--cyan);
+      padding: 10px 15px; border-radius: 12px; font-size: 0.88rem;
+      transform: translateY(120px); opacity: 0; transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">GS</div>
+        <div>
+          <h1>متجر الشحن PRO</h1>
+          <span>شحن فوري بالـ ID • سلة متعددة • أكواد خصم</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="toggleCart(true)">
+          السلة <span id="cartBadge" class="badge-count">0</span>
+        </button>
+        <button class="btn btn-primary" onclick="openCheckout()">إتمام الطلب</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="pill">⚡ تسليم سريع خلال دقائق</div>
+        <h2>اشحن حسابك في أشهر الألعاب بأفضل سعر في مصر</h2>
+        <p>أضف أكثر من باقة إلى السلة، فعّل كود خصم مثل <strong>SAVE10</strong> أو <strong>VIP20</strong>، وأرسل طلبك جاهزاً لواتساب أو تيليجرام مع حفظ السجل على جهازك.</p>
+        <div class="kpis">
+          <div class="kpi"><strong>+10 ألعاب</strong><span>باقات متنوعة</span></div>
+          <div class="kpi"><strong>0% رسوم</strong><span>تحويل مباشر</span></div>
+          <div class="kpi"><strong>24/7</strong><span>متابعة الطلبات</span></div>
+        </div>
+      </div>
+
+      <aside class="trust-panel">
+        <h3>طرق الدفع السريعة (انسخ بضغطة)</h3>
+        <div class="pay-row">
+          <div><strong>فودافون كاش</strong><br><code id="vfNum">01000000000</code></div>
+          <button class="btn btn-ghost btn-sm" onclick="copyText('vfNum')">نسخ</button>
+        </div>
+        <div class="pay-row">
+          <div><strong>إنستاباي InstaPay</strong><br><code id="instaHandle">gameshop@instapay</code></div>
+          <button class="btn btn-ghost btn-sm" onclick="copyText('instaHandle')">نسخ</button>
+        </div>
+        <p class="muted">بعد التحويل ارفع لقطة الشاشة في محادثة واتساب أو تيليجرام لتأكيد الشحن.</p>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="text" placeholder="ابحث عن لعبة، عملات، UC، أو جواهر..." />
+      <select id="sortSelect">
+        <option value="featured">الترتيب: الأكثر طلباً</option>
+        <option value="price-asc">السعر: من الأقل للأعلى</option>
+        <option value="price-desc">السعر: من الأعلى للأقل</option>
+      </select>
+    </div>
+
+    <div id="categoryTabs" class="tabs"></div>
+    <div id="catalogGrid" class="grid"></div>
+
+    <div class="section-head">
+      <h2>سجل الطلبات وتتبّع الحالة</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="demoToggleStatus()">تبديل حالة آخر طلب</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearOrders()">مسح السجل</button>
+      </div>
+    </div>
+    <div id="ordersList" class="orders"></div>
+  </main>
+
+  <!-- سلة المشتريات -->
+  <div id="cartBackdrop" class="drawer-backdrop" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>سلة المشتريات</h3>
+        <button class="btn btn-ghost btn-sm" onclick="toggleCart(false)">إغلاق</button>
+      </div>
+      <div id="cartItems" style="display:grid;gap:10px;flex:1;"></div>
+
+      <div style="display:flex;gap:8px;">
+        <input id="couponInput" type="text" placeholder="كود خصم (SAVE10 / VIP20)" style="flex:1;" />
+        <button class="btn btn-ghost btn-sm" onclick="applyCoupon()">تطبيق</button>
+      </div>
+      <div id="couponMsg" class="muted"></div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:grid;gap:6px;">
+        <div style="display:flex;justify-content:space-between;"><span>المجموع الفرعي</span><strong id="subtotalText">0 ج.م</strong></div>
+        <div style="display:flex;justify-content:space-between;color:var(--emerald);"><span>الخصم</span><strong id="discountText">0 ج.م</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:1.1rem;"><span>الإجمالي النهائي</span><strong id="totalText" style="color:var(--cyan);">0 ج.م</strong></div>
+      </div>
+      <button class="btn btn-primary" onclick="openCheckout()">متابعة وإرسال الطلب</button>
+    </aside>
+  </div>
+
+  <!-- نافذة إتمام الطلب -->
+  <div id="checkoutBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeCheckout()">
+    <div class="modal">
+      <h3>بيانات الشحن والتأكيد</h3>
+      <p id="checkoutSummary" class="muted"></p>
+      <input id="playerId" type="text" placeholder="Player ID / UID (مطلوب)" required />
+      <input id="playerName" type="text" placeholder="اسم الحساب داخل اللعبة (اختياري)" />
+      <select id="paymentMethod">
+        <option value="فودافون كاش">فودافون كاش</option>
+        <option value="إنستاباي InstaPay">إنستاباي InstaPay</option>
+        <option value="تحويل بنكي">تحويل بنكي</option>
+      </select>
+      <textarea id="orderNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button class="btn btn-primary" onclick="sendOrder('whatsapp')">إرسال لواتساب</button>
+        <button class="btn btn-ghost" onclick="sendOrder('telegram')">إرسال لتيليجرام</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeCheckout()">إلغاء</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201000000000";
+    const TELEGRAM_USERNAME = "your_telegram_user";
+
+    const COUPONS = {
+      SAVE10: 0.10,
+      VIP20: 0.20
+    };
+
+    const PACKAGES = [
+      { id: 1, game: "eFootball", title: "130 عملة eFootball", price: 110, oldPrice: 125, hot: false, desc: "شحن مباشر للحساب" },
+      { id: 2, game: "eFootball", title: "1040 عملة eFootball", price: 780, oldPrice: 860, hot: true, desc: "الأكثر طلباً للباقات" },
+      { id: 3, game: "eFootball", title: "2130 عملة eFootball", price: 1520, oldPrice: 1690, hot: false, desc: "قيمة أفضل للاعبين" },
+      { id: 4, game: "PUBG", title: "60 UC شدات", price: 65, oldPrice: 75, hot: false, desc: "تسليم فوري بالـ ID" },
+      { id: 5, game: "PUBG", title: "325 UC شدات", price: 310, oldPrice: 350, hot: true, desc: "مناسبة للرويال باس" },
+      { id: 6, game: "Free Fire", title: "110 جوهرة", price: 70, oldPrice: 80, hot: false, desc: "شحن آمن وسريع" },
+      { id: 7, game: "Free Fire", title: "572 جوهرة", price: 340, oldPrice: 390, hot: false, desc: "باقة متوسطة" },
+      { id: 8, game: "FC Mobile", title: "1040 FC Points", price: 540, oldPrice: 600, hot: true, desc: "شحن مباشر للحساب" }
+    ];
+
+    let activeCategory = "all";
+    let cart = JSON.parse(localStorage.getItem("gs_cart_v2") || "[]");
+    let appliedCoupon = localStorage.getItem("gs_coupon_v2") || "";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function copyText(id) {
+      const val = document.getElementById(id).textContent.trim();
+      navigator.clipboard?.writeText(val);
+      showToast(`تم نسخ: ${val}`);
+    }
+
+    function renderTabs() {
+      const cats = ["all", ...new Set(PACKAGES.map(p => p.game))];
+      const labels = { all: "الكل", eFootball: "eFootball", PUBG: "PUBG Mobile", "Free Fire": "Free Fire", "FC Mobile": "FC Mobile" };
+      document.getElementById("categoryTabs").innerHTML = cats.map(c =>
+        `<button class="tab ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c}')">${labels[c] || c}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = PACKAGES.filter(p => {
+        const matchCat = activeCategory === "all" || p.game === activeCategory;
+        const matchQ = p.title.toLowerCase().includes(q) || p.game.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "featured") list.sort((a, b) => Number(b.hot) - Number(a.hot));
+
+      document.getElementById("catalogGrid").innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${p.game}</span>
+              ${p.hot ? `<span class="badge-hot">الأكثر طلباً</span>` : ""}
+            </div>
+            <h3 style="margin-top:10px;">${p.title}</h3>
+            <p class="muted">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">${p.price} ج.م</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : ""}
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+          </div>
+        </article>
+      `).join("") || `<p class="muted">لا توجد باقات مطابقة.</p>`;
+    }
+
+    function saveCart() {
+      localStorage.setItem("gs_cart_v2", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const pkg = PACKAGES.find(p => p.id === id);
+      if (!pkg) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: pkg.id, game: pkg.game, title: pkg.title, price: pkg.price, qty: 1 });
+      saveCart();
+      showToast(`تمت إضافة ${pkg.title}`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+    }
+
+    function getTotals() {
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const rate = COUPONS[appliedCoupon] || 0;
+      const discount = Math.round(subtotal * rate);
+      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const msg = document.getElementById("couponMsg");
+      if (!code) {
+        appliedCoupon = "";
+        localStorage.removeItem("gs_coupon_v2");
+        msg.textContent = "تم إزالة الكود.";
+      } else if (COUPONS[code]) {
+        appliedCoupon = code;
+        localStorage.setItem("gs_coupon_v2", code);
+     
